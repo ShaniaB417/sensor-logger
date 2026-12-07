@@ -1,6 +1,6 @@
 # Test file for sensor.py 
 
-from sensor import count_readings, avg_readings
+from sensor import count_readings, avg_readings, highest_reading, count_above 
 
 def test_count_normal_list(): 
     assert count_readings([512,498,530]) == 3
@@ -13,3 +13,15 @@ def test_avg_normal_list():
 
 def test_avg_empty_list(): 
     assert avg_readings([]) == 0
+
+def test_highest_normal_list(): 
+    assert highest_reading([512,498,530]) == 530
+
+def test_highest_empty_list():
+    assert highest_reading([]) == None 
+
+def test_count_above_normal_list(): 
+    assert count_above([512,498,530], 500) == 2
+
+def test_count_above_empty_list(): 
+    assert count_above([], 500) == 0 
