@@ -58,3 +58,9 @@ def test_reading_parser_whitespace():
     assert reading_parser("  24.7  ") == 24.7
     assert reading_parser("\t24.7\n") == 24.7
     assert reading_parser("   -5.2   ") == -5.2
+
+def test_reading_parser_nan_inf():
+    assert reading_parser("nan") is None
+    assert reading_parser("NaN") is None
+    assert reading_parser("inf") is None
+    assert reading_parser("-inf") is None

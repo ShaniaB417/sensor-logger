@@ -41,15 +41,20 @@ def count_above(values, threshold):
 #parser for readings. In: a string (a line from the Arduino). Out: a number if the line converts, otherwise None.
 #Bad lines: "abc", "-", "" and whitespace-only like " ".
 #Good lines: "24.7", "24", "0", "-5.2", ".97".
+#check for nan and inf 
 
 def reading_parser(readings): 
     readings = readings.strip() 
     if readings == "":
         return None 
+    if readings.lower() == "nan" or readings == "inf" or readings == "-inf":
+        return None
     try: 
         return float(readings) 
     except ValueError: 
         return None
+    
+    
     
       
 
@@ -77,7 +82,7 @@ def reading_parser(readings):
 #print(count_above(readings, 600))  
 #print(count_above(readings, 645)) 
 #print(reading_parser("24.7"))
-#print(reading_parser(""))
+print(reading_parser("nan"))
    
 
 
