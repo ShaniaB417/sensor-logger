@@ -82,7 +82,7 @@ def reading_parser(readings):
 #print(count_above(readings, 600))  
 #print(count_above(readings, 645)) 
 #print(reading_parser("24.7"))
-print(reading_parser("nan"))
+#print(reading_parser("nan"))
    
 
 
