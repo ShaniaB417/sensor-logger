@@ -38,7 +38,23 @@ def count_above(values, threshold):
            count += 1 
    return count 
 
+#parser for readings. In: a string (a line from the Arduino). Out: a number if the line converts, otherwise None.
+#Bad lines: "abc", "-", "" and whitespace-only like " ".
+#Good lines: "24.7", "24", "0", "-5.2", ".97".
+
+def reading_parser(readings): 
+    readings = readings.strip() 
+    if readings == "":
+        return None 
+    try: 
+        return float(readings) 
+    except ValueError: 
+        return None
+    
       
+
+   
+
 
 
            
@@ -60,6 +76,8 @@ def count_above(values, threshold):
 #print(highest_reading(readings)) 
 #print(count_above(readings, 600))  
 #print(count_above(readings, 645)) 
+#print(reading_parser("24.7"))
+#print(reading_parser(""))
    
 
 

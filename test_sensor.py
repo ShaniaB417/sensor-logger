@@ -1,6 +1,6 @@
 # Test file for sensor.py 
 
-from sensor import count_readings, avg_readings, highest_reading, count_above 
+from sensor import count_readings, avg_readings, highest_reading, count_above , reading_parser
 
 def test_count_normal_list(): 
     assert count_readings([512,498,530]) == 3
@@ -34,3 +34,27 @@ def test_count_above_equal_to_threshold():
 
 def test_count_above_threshold(): 
     assert count_above([512,498,530], 600) == 0
+
+def test_reading_parser_good_lines():
+    assert reading_parser("24.7") == 24.7
+    assert reading_parser("24") == 24.0
+    assert reading_parser("0") == 0.0
+    assert reading_parser("-5.2") == -5.2
+    assert reading_parser(".97") == 0.97
+
+def test_reading_parser_bad_lines():
+    assert reading_parser("abc") is None
+    assert reading_parser("-") is None
+    assert reading_parser("") is None
+    assert reading_parser(" ") is None
+    assert reading_parser("   ") is None
+
+def test_reading_parser_double():
+    assert reading_parser("24.7.3") is None
+    assert reading_parser("..") is None
+    assert reading_parser("1.2.3") is None
+
+def test_reading_parser_whitespace():
+    assert reading_parser("  24.7  ") == 24.7
+    assert reading_parser("\t24.7\n") == 24.7
+    assert reading_parser("   -5.2   ") == -5.2
