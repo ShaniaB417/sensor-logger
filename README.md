@@ -15,7 +15,7 @@ A small hardware-to-database pipeline that reads sensor readings, stores them, a
 | Stage | What it adds                                                    | Status      |
 | ----- | --------------------------------------------------------------- | ----------- |
 | 1     | Python stats functions + pytest tests                           | In progress |
-| 2     | Real readings from an Arduino over serial                       | Not started |
+| 2     | Real readings from an Arduino over serial                       | In progress |
 | 3     | Store readings in a SQLite table                                | Not started |
 | 4     | Turn the stats into a short plain-English summary with an LLM   | Not started |
 | 5     | Show the summary on a display (terminal, web page, or XR panel) | Not started |
